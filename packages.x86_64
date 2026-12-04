@@ -1,0 +1,37 @@
+# --- Baza systemu Veloce Linux ---
+base
+linux-firmware
+networkmanager
+sudo
+nano
+git
+pipewire
+pipewire-pulse
+wireplumber
+
+# --- Pulpit 1: KDE Plasma (wygoda i wygląd) ---
+plasma-meta
+konsole
+dolphin
+kate
+ark
+
+# --- Pulpit 2: Hyprland (efektowne animacje i szybkość) ---
+hyprland
+waybar
+wofi
+kitty
+swaybg
+mako
+grim
+slurp
+
+# --- Ekran logowania (pozwala przełączać się między Plasma a Hyprland) ---
+sddm
+
+# --- Niezbędne narzędzia i wygląd ---
+fastfetch
+btop
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
