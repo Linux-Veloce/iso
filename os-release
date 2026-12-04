@@ -1,0 +1,8 @@
+NAME="Veloce Linux"
+PRETTY_NAME="Veloce Linux"
+ID=veloce
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;90;41;228"
+HOME_URL="https://github.com/veloce-linux"
+LOGO=veloce-linux
