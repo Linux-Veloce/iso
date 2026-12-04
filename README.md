@@ -12,7 +12,7 @@
 Otwórz terminal i wklej poniższe polecenia:
 
 ```bash
-git clone https://github.com/Linux-Veloce
+git clone https://github.com/Linux-Veloce/
 cd iso
 chmod +x build-iso.sh
 ./build-iso.sh
