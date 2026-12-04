@@ -1,0 +1,45 @@
+#!/bin/bash
+
+echo "=========================================="
+echo "   Veloce Linux - Menedżer Pulpitów"
+echo "=========================================="
+echo "Wybierz dodatkowe środowisko do zainstalowania:"
+echo "1) GNOME (nowoczesny, w stylu macOS)"
+echo "2) XFCE (ultralekki, na starsze komputery)"
+echo "3) Cinnamon (klasyczny układ jak w Windows 7/10)"
+echo "4) Budgie (elegancki i prosty)"
+echo "0) Wyjście"
+echo "------------------------------------------"
+read -p "Twój wybór [0-4]: " choice
+
+case $choice in
+  1)
+    echo "Instalowanie GNOME..."
+    sudo pacman -S --needed gnome gnome-tweaks
+    ;;
+  2)
+    echo "Instalowanie XFCE..."
+    sudo pacman -S --needed xfce4 xfce4-goodies
+    ;;
+  3)
+    echo "Instalowanie Cinnamon..."
+    sudo pacman -S --needed cinnamon nemo-fileroller
+    ;;
+  4)
+    echo "Instalowanie Budgie..."
+    sudo pacman -S --needed budgie-desktop
+    ;;
+  0)
+    exit 0
+    ;;
+  *)
+    echo "Nieprawidłowy wybór."
+    exit 1
+    ;;
+esac
+
+echo "=========================================="
+echo " Gotowe! Wyloguj się i wybierz nowy pulpit"
+echo " na ekranie logowania (SDDM)."
+echo "=========================================="
+  
