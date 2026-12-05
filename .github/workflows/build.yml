@@ -1,0 +1,30 @@
+name: Build Veloce Linux ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+
+    steps:
+      - name: Pobieranie repozytorium Veloce Linux
+        run: |
+          pacman -Syu --noconfirm git sudo
+          git clone https://github.com/Linux-Veloce/iso.git /veloce
+          cd /veloce
+          chmod +x build-iso.sh
+          ./build-iso.sh
+
+      - name: Publikacja gotowego pliku ISO
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1-alpha
+          name: Veloce Linux v0.1 Alpha
+          files: /veloce/out/*.iso
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
