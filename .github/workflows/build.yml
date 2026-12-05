@@ -11,11 +11,12 @@ jobs:
       options: --privileged
 
     steps:
-      - name: Pobieranie repozytorium Veloce Linux
+      - name: Pobieranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja sudo i budowa ISO
         run: |
-          pacman -Syu --noconfirm git sudo
-          git clone https://github.com/Linux-Veloce/iso.git /veloce
-          cd /veloce
+          pacman -Syu --noconfirm sudo
           chmod +x build-iso.sh
           ./build-iso.sh
 
@@ -24,7 +25,7 @@ jobs:
         with:
           tag_name: v0.1-alpha
           name: Veloce Linux v0.1 Alpha
-          files: /veloce/out/*.iso
+          files: out/*.iso
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           
